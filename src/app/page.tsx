@@ -1,69 +1,280 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ProjectCard } from "@/components/ProjectCard";
+import { SectionHeading } from "@/components/SectionHeading";
+import { articles } from "@/content/articles";
+import { certifications, education, experience } from "@/content/experience";
+import { profile } from "@/content/profile";
+import { projects } from "@/content/projects";
+import { techCategories, technologies } from "@/content/technologies";
 
-export default function Home() {
+export default function HomePage() {
+  const featured = projects.filter((p) => p.featured);
+  const rest = projects.filter((p) => !p.featured);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <>
+      <section className="section grid-fade overflow-hidden">
+        <div className="container-page relative">
+          <p className="eyebrow rise">Software Development Engineer · AI · Cloud · Security tooling</p>
+          <h1 className="display rise rise-delay-1 mt-4 max-w-4xl text-[clamp(2.6rem,7vw,4.8rem)]">
+            {profile.headline}
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="rise rise-delay-2 mt-6 max-w-2xl text-lg leading-relaxed text-[var(--text-muted)]">
+            {profile.subheadline}
           </p>
+          <div className="rise rise-delay-3 mt-8 flex flex-wrap gap-3">
+            <Link href="/#work" className="btn btn-primary">
+              View the work
+            </Link>
+            <a href={`mailto:${profile.email}`} className="btn btn-ghost">
+              Email me
+            </a>
+            <Link href="/work/routelint" className="btn btn-ghost">
+              RouteLint deep dive
+            </Link>
+          </div>
+
+          <div className="rise rise-delay-4 mt-10 flex flex-wrap gap-2">
+            {profile.focusAreas.map((area) => (
+              <span key={area} className="chip">
+                {area}
+              </span>
+            ))}
+          </div>
+
+          <div className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {profile.stats.map((stat) => (
+              <div key={stat.label} className="card p-5">
+                <p className="font-serif text-3xl text-[var(--accent)]">{stat.value}</p>
+                <p className="mt-2 text-sm text-[var(--text-muted)]">{stat.label}</p>
+              </div>
+            ))}
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className="section border-t border-[var(--line)]" id="pitch">
+        <div className="container-page">
+          <SectionHeading
+            eyebrow="Positioning"
+            title="I am the product. Here is what you are buying."
+            description={profile.pitch}
+          />
+          <div className="mt-10 grid gap-4 md:grid-cols-2">
+            {profile.offering.map((item) => (
+              <div key={item.title} className="card p-6">
+                <h3 className="font-serif text-xl">{item.title}</h3>
+                <p className="mt-3 text-[var(--text-muted)] leading-relaxed">{item.body}</p>
+              </div>
+            ))}
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="section border-t border-[var(--line)]" id="work">
+        <div className="container-page">
+          <SectionHeading
+            eyebrow="Selected work"
+            title="Systems in production — and one product I own."
+            description="Each card opens a case study: problem, my contribution, impact, and technical depth. Start with RouteLint if you care about API security and GEO."
+          />
+          <div className="mt-10 grid gap-5 lg:grid-cols-2">
+            {featured.map((project) => (
+              <ProjectCard key={project.slug} project={project} />
+            ))}
+          </div>
+          <div className="mt-5 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {rest.map((project) => (
+              <ProjectCard key={project.slug} project={project} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section border-t border-[var(--line)]" id="writing">
+        <div className="container-page">
+          <SectionHeading
+            eyebrow="Writing"
+            title="I write the bugs I actually hit."
+            description="Lambda idempotency, pnpm’s store, HTTP QUERY, Playwright flows, SEO vs GEO — articles and threads recruiters can skim for signal."
+          />
+          <div className="mt-10 grid gap-4">
+            {articles.map((article) => (
+              <a
+                key={article.slug}
+                href={article.href}
+                target="_blank"
+                rel="noreferrer"
+                className="card card-hover flex flex-col gap-3 p-6 md:flex-row md:items-center md:justify-between"
+              >
+                <div>
+                  <div className="flex flex-wrap gap-2 text-xs text-[var(--text-faint)]">
+                    <span className="uppercase tracking-wider">{article.type}</span>
+                    <span>·</span>
+                    <span>{article.date}</span>
+                  </div>
+                  <h3 className="mt-2 font-serif text-2xl tracking-tight">{article.title}</h3>
+                  <p className="mt-2 max-w-3xl text-[var(--text-muted)]">{article.summary}</p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {article.tags.map((tag) => (
+                      <span key={tag} className="chip">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <span className="shrink-0 text-sm font-medium text-[var(--accent)]">Read →</span>
+              </a>
+            ))}
+          </div>
+          <div className="mt-6">
+            <Link href="/writing" className="text-sm font-medium text-[var(--accent)]">
+              All writing in one place →
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section border-t border-[var(--line)]" id="stack">
+        <div className="container-page">
+          <SectionHeading
+            eyebrow="Stack"
+            title="Technologies with receipts."
+            description="Every technology links to a page that maps where I used it and what I shipped with it — not a logo wall."
+          />
+          <div className="mt-10 space-y-8">
+            {techCategories.map((category) => {
+              const items = technologies.filter((t) => t.category === category);
+              if (!items.length) return null;
+              return (
+                <div key={category}>
+                  <h3 className="text-sm uppercase tracking-[0.16em] text-[var(--text-faint)]">
+                    {category}
+                  </h3>
+                  <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    {items.map((tech) => (
+                      <Link
+                        key={tech.slug}
+                        href={`/tech/${tech.slug}`}
+                        className="card card-hover p-5"
+                      >
+                        <div className="flex items-center justify-between gap-3">
+                          <h4 className="font-medium">{tech.name}</h4>
+                          <span className="chip">{tech.level}</span>
+                        </div>
+                        <p className="mt-3 text-sm text-[var(--text-muted)] line-clamp-3">
+                          {tech.summary}
+                        </p>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="section border-t border-[var(--line)]" id="experience">
+        <div className="container-page">
+          <SectionHeading
+            eyebrow="Experience"
+            title="Places this shipped."
+            description="EdTech now. Teaching and university web before that. Metrics first."
+          />
+          <div className="mt-10 space-y-4">
+            {experience.map((job) => (
+              <article key={`${job.company}-${job.role}`} className="card p-6 md:p-7">
+                <div className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between">
+                  <div>
+                    <h3 className="font-serif text-2xl">
+                      {job.role}
+                      {job.current ? (
+                        <span className="ml-3 align-middle text-xs font-sans uppercase tracking-wider text-[var(--accent)]">
+                          Now
+                        </span>
+                      ) : null}
+                    </h3>
+                    <p className="mt-1 text-[var(--text-muted)]">{job.company}</p>
+                  </div>
+                  <p className="text-sm text-[var(--text-faint)]">
+                    {job.period}
+                    {job.location ? ` · ${job.location}` : ""}
+                  </p>
+                </div>
+                <ul className="mt-5 space-y-2">
+                  {job.bullets.map((bullet) => (
+                    <li key={bullet} className="flex gap-3 text-[var(--text-muted)]">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-10 grid gap-4 md:grid-cols-2">
+            <div className="card p-6">
+              <h3 className="font-serif text-xl">Education</h3>
+              <ul className="mt-4 space-y-4">
+                {education.map((ed) => (
+                  <li key={ed.school + ed.detail}>
+                    <p className="font-medium">{ed.school}</p>
+                    <p className="text-sm text-[var(--text-muted)]">
+                      {ed.detail} · {ed.period}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="card p-6">
+              <h3 className="font-serif text-xl">Certifications & recognition</h3>
+              <ul className="mt-4 space-y-4">
+                {certifications.map((cert) => (
+                  <li key={cert.name}>
+                    <p className="font-medium">{cert.name}</p>
+                    <p className="text-sm text-[var(--text-muted)]">
+                      {cert.org} · {cert.year}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section border-t border-[var(--line)]" id="contact">
+        <div className="container-page">
+          <div className="card overflow-hidden p-8 md:p-12">
+            <p className="eyebrow">Contact</p>
+            <h2 className="section-title max-w-3xl">
+              Looking for an engineer who owns the product until it stays up?
+            </h2>
+            <p className="mt-3 max-w-2xl text-[var(--text-muted)] leading-relaxed">
+              {profile.websiteNote} Prefer email or LinkedIn. Bring a hard problem — AI product, platform,
+              DevOps, or security tooling — and I will show you how I would ship it.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={`mailto:${profile.email}`} className="btn btn-primary">
+                {profile.email}
+              </a>
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-ghost"
+              >
+                LinkedIn
+              </a>
+              <a href={profile.github} target="_blank" rel="noreferrer" className="btn btn-ghost">
+                GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

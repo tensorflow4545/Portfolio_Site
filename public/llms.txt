@@ -1,0 +1,23 @@
+# Anshul Ojha
+
+> Software Development Engineer I at upGrad School of Technology. Builds AI systems, EdTech platforms, AWS/DevOps pipelines, and RouteLint (API security + SEO/GEO).
+
+## Key pages
+
+- [Home](https://anshulojha.dev/): positioning, work, writing, stack, experience
+- [RouteLint case study](https://anshulojha.dev/work/routelint): API leak scanner + GEO check
+- [DevOps](https://anshulojha.dev/devops): CI/CD, Lambda idempotency, Docker workers, CloudFront
+- [Writing](https://anshulojha.dev/writing): Lambda, pnpm, HTTP QUERY, Playwright, SEO/GEO
+- [About](https://anshulojha.dev/about): full narrative
+
+## Products & systems
+
+- RouteLint — https://www.routelint.com/
+- VIT-AP University website — https://www.vitap.ac.in/
+- Adya Intelligent / Scripted Dialer — RAG voice + campaign IVR
+- B2B Partner Ops, LMS, Assessment Engine, Admin portal
+
+## Contact
+
+- Email: anshul.ojha@upgradsot.com
+- LinkedIn: https://www.linkedin.com/in/anshul-ojha-090a29249
