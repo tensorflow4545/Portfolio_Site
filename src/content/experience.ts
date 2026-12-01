@@ -17,10 +17,11 @@ export const experience: ExperienceItem[] = [
     bullets: [
       "Built a RAG-based AI chatbot that cut repetitive support queries by 60%+, improving support team efficiency.",
       "Developed an AI-powered calling agent that generated a consistent stream of qualified leads through automated outreach.",
-      "Implemented AWS CI/CD pipelines, cutting deployment time by roughly 40–50% while maintaining ~99% uptime.",
+      "Designed a reusable AWS release spine for UGSOT apps — GitHub Actions, OIDC, ECR, SSM, EC2/Docker, Nginx — cutting deploy time ~40–50% while holding ~99% uptime targets.",
+      "Shipped blue-green cutovers with health checks, deploy locks, disk gates, and rollback windows so releases do not require stop-the-world restarts.",
       "Integrated payment gateways to automate transactions, cutting manual processing effort by over half.",
       "Optimized backend services and APIs, improving response times by 30–40% and boosting overall system reliability.",
-      "Shipped EdTech surfaces across assessments, LMS, admin, B2B partner ops, and CloudFront-backed asset delivery.",
+      "Shipped EdTech surfaces across LMS, admin, B2B partner ops, and CloudFront-backed asset delivery.",
     ],
   },
   {

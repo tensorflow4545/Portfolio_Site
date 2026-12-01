@@ -13,7 +13,7 @@ export default function AboutPage() {
       <div className="container-page max-w-3xl">
         <p className="eyebrow">About</p>
         <h1 className="display mt-3 text-[clamp(2.4rem,6vw,3.8rem)]">
-          An engineer who stays until it is running.
+          Developer who ships. DevOps who keeps it up.
         </h1>
         <div className="prose-portfolio mt-8">
           {profile.aboutLong.map((para) => (
@@ -33,6 +33,12 @@ export default function AboutPage() {
         <div className="mt-10 flex flex-wrap gap-3">
           <Link href="/#work" className="btn btn-primary">
             See the work
+          </Link>
+          <Link href="/personal" className="btn btn-ghost">
+            Personal products
+          </Link>
+          <Link href="/devops" className="btn btn-ghost">
+            DevOps spine
           </Link>
           <Link href="/work/routelint" className="btn btn-ghost">
             RouteLint case study

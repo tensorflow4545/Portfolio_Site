@@ -62,10 +62,13 @@ export default async function TechPage({ params }: Props) {
                   className="card card-hover p-5"
                 >
                   <p className="text-xs text-[var(--text-faint)]">
-                    {project.org} · {project.period}
+                    {project.category} · {project.org} · {project.period}
                   </p>
                   <h3 className="mt-2 font-serif text-2xl">{project.title}</h3>
                   <p className="mt-2 text-[var(--text-muted)]">{project.tagline}</p>
+                  {project.devops ? (
+                    <p className="mt-3 text-xs text-[var(--accent)]">{project.devops.method}</p>
+                  ) : null}
                 </Link>
               ) : null,
             )}

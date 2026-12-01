@@ -21,8 +21,14 @@ export function Footer() {
           <a href={profile.github} target="_blank" rel="noreferrer" className="hover:text-[var(--text)]">
             GitHub
           </a>
+          <Link href="/devops" className="hover:text-[var(--text)]">
+            DevOps
+          </Link>
+          <Link href="/personal" className="hover:text-[var(--text)]">
+            Personal work
+          </Link>
           <Link href="/work/routelint" className="hover:text-[var(--text)]">
-            RouteLint case study
+            RouteLint
           </Link>
         </div>
       </div>

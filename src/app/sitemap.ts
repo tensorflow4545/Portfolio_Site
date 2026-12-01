@@ -6,7 +6,7 @@ const LAST_MODIFIED = new Date("2026-12-01T00:00:00.000Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://anshulojha.dev";
-  const staticRoutes = ["", "/about", "/writing", "/devops"].map((path) => ({
+  const staticRoutes = ["", "/about", "/writing", "/devops", "/personal"].map((path) => ({
     url: `${base}${path}`,
     lastModified: LAST_MODIFIED,
   }));

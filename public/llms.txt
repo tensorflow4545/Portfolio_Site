@@ -1,23 +1,29 @@
 # Anshul Ojha
 
-> Software Development Engineer I at upGrad School of Technology. Builds AI systems, EdTech platforms, AWS/DevOps pipelines, and RouteLint (API security + SEO/GEO).
+> Software Development Engineer I at upGrad School of Technology. Developer + DevOps: AI/EdTech products, reusable AWS CI/CD (Actions → OIDC → ECR → SSM → EC2 blue-green), and RouteLint (API security + SEO/GEO).
 
 ## Key pages
 
-- [Home](https://anshulojha.dev/): positioning, work, writing, stack, experience
+- [Home](https://anshulojha.dev/): positioning, production work, personal products, writing, stack, experience
+- [DevOps](https://anshulojha.dev/devops): AWS release spine, blue-green, OIDC/ECR/SSM, contributions
+- [Personal work](https://anshulojha.dev/personal): founder / side products (RouteLint and more)
 - [RouteLint case study](https://anshulojha.dev/work/routelint): API leak scanner + GEO check
-- [DevOps](https://anshulojha.dev/devops): CI/CD, Lambda idempotency, Docker workers, CloudFront
 - [Writing](https://anshulojha.dev/writing): Lambda, pnpm, HTTP QUERY, Playwright, SEO/GEO
 - [About](https://anshulojha.dev/about): full narrative
 
-## Products & systems
+## Product segments (each has its own case study)
 
-- RouteLint — https://www.routelint.com/
-- VIT-AP University website — https://www.vitap.ac.in/
-- Adya Intelligent / Scripted Dialer — RAG voice + campaign IVR
-- B2B Partner Ops, LMS, Assessment Engine, Admin portal
+- AI & Voice: Adya Intelligent, Adya Scripted Dialer
+- B2B & Sales: PACT, WinGrid CRM, Citrus
+- EdTech Platform: LMS, uGSOT Admin
+- Cloud Delivery: Online SOT & Catalyst, IAIB Platform, CloudFront assets
+- Founder Product: RouteLint — https://www.routelint.com/
+- Institutional: VIT-AP University website — https://www.vitap.ac.in/
+
+Each work page covers features shipped + per-product CI/CD. Shared AWS spine: https://anshulojha.dev/devops
 
 ## Contact
 
-- Email: anshul.ojha@upgradsot.com
+- Email: anshulojha1214@gmail.com
 - LinkedIn: https://www.linkedin.com/in/anshul-ojha-090a29249
+- GitHub: https://github.com/tensorflow4545

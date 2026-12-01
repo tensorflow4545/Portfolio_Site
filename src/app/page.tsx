@@ -4,18 +4,29 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { articles } from "@/content/articles";
 import { certifications, education, experience } from "@/content/experience";
 import { profile } from "@/content/profile";
-import { projects } from "@/content/projects";
+import {
+  getPersonalProjects,
+  getWorkCategories,
+  getWorkProjects,
+} from "@/content/projects";
 import { techCategories, technologies } from "@/content/technologies";
 
+function projectGridClass(count: number) {
+  if (count <= 1) return "grid gap-4 grid-cols-1";
+  if (count === 2) return "grid gap-4 md:grid-cols-2";
+  return "grid gap-4 md:grid-cols-2 xl:grid-cols-3";
+}
+
 export default function HomePage() {
-  const featured = projects.filter((p) => p.featured);
-  const rest = projects.filter((p) => !p.featured);
+  const workProjects = getWorkProjects();
+  const workCategories = getWorkCategories();
+  const personalProjects = getPersonalProjects();
 
   return (
     <>
       <section className="section grid-fade overflow-hidden">
         <div className="container-page relative">
-          <p className="eyebrow rise">Software Development Engineer · AI · Cloud · Security tooling</p>
+          <p className="eyebrow rise">SDE · Developer + DevOps · AI · Security tooling</p>
           <h1 className="display rise rise-delay-1 mt-4 max-w-4xl text-[clamp(2.6rem,7vw,4.8rem)]">
             {profile.headline}
           </h1>
@@ -24,13 +35,16 @@ export default function HomePage() {
           </p>
           <div className="rise rise-delay-3 mt-8 flex flex-wrap gap-3">
             <Link href="/#work" className="btn btn-primary">
-              View the work
+              View production work
             </Link>
             <a href={`mailto:${profile.email}`} className="btn btn-ghost">
               Email me
             </a>
-            <Link href="/work/routelint" className="btn btn-ghost">
-              RouteLint deep dive
+            <Link href="/devops" className="btn btn-ghost">
+              DevOps spine
+            </Link>
+            <Link href="/personal" className="btn btn-ghost">
+              Personal products
             </Link>
           </div>
 
@@ -75,18 +89,77 @@ export default function HomePage() {
         <div className="container-page">
           <SectionHeading
             eyebrow="Selected work"
-            title="Systems in production — and one product I own."
-            description="Each card opens a case study: problem, my contribution, impact, and technical depth. Start with RouteLint if you care about API security and GEO."
+            title="Separate products. Separate deploy stories. One hybrid engineer."
+            description="Not one blurry “platform.” Each case study is its own product with features I shipped and the CI/CD I owned — AI voice, B2B/sales, EdTech, and cloud delivery."
           />
-          <div className="mt-10 grid gap-5 lg:grid-cols-2">
-            {featured.map((project) => (
+
+          <div className="mt-10 space-y-12">
+            {workCategories.map((category) => {
+              const categoryProjects = workProjects.filter((p) => p.category === category);
+              if (!categoryProjects.length) return null;
+              return (
+                <div key={category}>
+                  <div className="flex flex-wrap items-end justify-between gap-3">
+                    <div>
+                      <p className="text-sm uppercase tracking-[0.16em] text-[var(--text-faint)]">
+                        Product segment
+                      </p>
+                      <h3 className="mt-2 font-serif text-2xl md:text-3xl">{category}</h3>
+                      <p className="mt-2 max-w-2xl text-sm text-[var(--text-muted)]">
+                        {category === "AI & Voice"
+                          ? "Intelligent RAG agents and scripted/IVR dialer are separate products — shared telephony DB, different jobs."
+                          : category === "B2B & Sales"
+                            ? "PACT, WinGrid, and Citrus each have their own modules, domains, and deploy identities."
+                            : category === "EdTech Platform"
+                              ? "LMS and Admin are distinct desks — not one mega-app with shared tabs."
+                              : category === "Cloud Delivery"
+                                ? "Online SOT/Catalyst, IAIB dual-image releases, and CloudFront asset delivery."
+                                : category === "Institutional"
+                                  ? "Public university surface — different class of traffic and stakeholders."
+                                  : "Recognition and proof under constraint."}
+                      </p>
+                    </div>
+                    <p className="text-sm text-[var(--text-muted)]">
+                      {categoryProjects.length} distinct product
+                      {categoryProjects.length === 1 ? "" : "s"}
+                    </p>
+                  </div>
+                  <div className={`mt-5 ${projectGridClass(categoryProjects.length)}`}>
+                    {categoryProjects.map((project) => (
+                      <ProjectCard key={project.slug} project={project} />
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="mt-10">
+            <Link href="/devops" className="text-sm font-medium text-[var(--accent)]">
+              See the shared AWS CI/CD spine across these products →
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section border-t border-[var(--line)]" id="personal">
+        <div className="container-page">
+          <SectionHeading
+            eyebrow="Personal products"
+            title="What I build when I own the whole blast radius."
+            description="Founder and side products live here — separate from day-job production work so attention stays on the systems that shipped for real users first."
+          />
+
+          <div className={`mt-10 ${projectGridClass(personalProjects.length)}`}>
+            {personalProjects.map((project) => (
               <ProjectCard key={project.slug} project={project} />
             ))}
           </div>
-          <div className="mt-5 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {rest.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
-            ))}
+
+          <div className="mt-6">
+            <Link href="/personal" className="text-sm font-medium text-[var(--accent)]">
+              All personal work →
+            </Link>
           </div>
         </div>
       </section>
@@ -250,11 +323,11 @@ export default function HomePage() {
           <div className="card overflow-hidden p-8 md:p-12">
             <p className="eyebrow">Contact</p>
             <h2 className="section-title max-w-3xl">
-              Looking for an engineer who owns the product until it stays up?
+              Looking for a developer + DevOps hybrid who owns the product until it stays up?
             </h2>
             <p className="mt-3 max-w-2xl text-[var(--text-muted)] leading-relaxed">
-              {profile.websiteNote} Prefer email or LinkedIn. Bring a hard problem — AI product, platform,
-              DevOps, or security tooling — and I will show you how I would ship it.
+              {profile.websiteNote} Prefer email or LinkedIn. Bring a hard problem — AI product, platform
+              CI/CD, blue-green releases, or security tooling — and I will show you how I would ship it.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={`mailto:${profile.email}`} className="btn btn-primary">

@@ -3,6 +3,7 @@ import { profile } from "@/content/profile";
 
 const links = [
   { href: "/#work", label: "Work" },
+  { href: "/personal", label: "Personal" },
   { href: "/#writing", label: "Writing" },
   { href: "/#stack", label: "Stack" },
   { href: "/devops", label: "DevOps" },
