@@ -27,10 +27,10 @@ export default function HomePage() {
       <section className="section grid-fade overflow-hidden">
         <div className="container-page relative">
           <p className="eyebrow rise">SDE · Developer + DevOps · AI · Security tooling</p>
-          <h1 className="display rise rise-delay-1 mt-4 max-w-4xl text-[clamp(2.6rem,7vw,4.8rem)]">
+          <h1 className="display rise rise-delay-1 mt-4 max-w-4xl text-[clamp(2.1rem,8vw,4.8rem)]">
             {profile.headline}
           </h1>
-          <p className="rise rise-delay-2 mt-6 max-w-2xl text-lg leading-relaxed text-[var(--text-muted)]">
+          <p className="rise rise-delay-2 mt-6 max-w-2xl text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
             {profile.subheadline}
           </p>
           <div className="rise rise-delay-3 mt-8 flex flex-wrap gap-3">
@@ -178,15 +178,15 @@ export default function HomePage() {
                 href={article.href}
                 target="_blank"
                 rel="noreferrer"
-                className="card card-hover flex flex-col gap-3 p-6 md:flex-row md:items-center md:justify-between"
+                className="card card-hover flex min-w-0 flex-col gap-3 p-5 sm:p-6 md:flex-row md:items-center md:justify-between"
               >
-                <div>
+                <div className="min-w-0">
                   <div className="flex flex-wrap gap-2 text-xs text-[var(--text-faint)]">
                     <span className="uppercase tracking-wider">{article.type}</span>
                     <span>·</span>
                     <span>{article.date}</span>
                   </div>
-                  <h3 className="mt-2 font-serif text-2xl tracking-tight">{article.title}</h3>
+                  <h3 className="mt-2 font-serif text-xl tracking-tight sm:text-2xl">{article.title}</h3>
                   <p className="mt-2 max-w-3xl text-[var(--text-muted)]">{article.summary}</p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {article.tags.map((tag) => (
@@ -257,10 +257,10 @@ export default function HomePage() {
           />
           <div className="mt-10 space-y-4">
             {experience.map((job) => (
-              <article key={`${job.company}-${job.role}`} className="card p-6 md:p-7">
+              <article key={`${job.company}-${job.role}`} className="card min-w-0 p-5 sm:p-6 md:p-7">
                 <div className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between">
-                  <div>
-                    <h3 className="font-serif text-2xl">
+                  <div className="min-w-0">
+                    <h3 className="font-serif text-xl sm:text-2xl">
                       {job.role}
                       {job.current ? (
                         <span className="ml-3 align-middle text-xs font-sans uppercase tracking-wider text-[var(--accent)]">
@@ -320,7 +320,7 @@ export default function HomePage() {
 
       <section className="section border-t border-[var(--line)]" id="contact">
         <div className="container-page">
-          <div className="card overflow-hidden p-8 md:p-12">
+          <div className="card overflow-hidden p-6 sm:p-8 md:p-12">
             <p className="eyebrow">Contact</p>
             <h2 className="section-title max-w-3xl">
               Looking for a developer + DevOps hybrid who owns the product until it stays up?
@@ -329,9 +329,10 @@ export default function HomePage() {
               {profile.websiteNote} Prefer email or LinkedIn. Bring a hard problem — AI product, platform
               CI/CD, blue-green releases, or security tooling — and I will show you how I would ship it.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a href={`mailto:${profile.email}`} className="btn btn-primary">
-                {profile.email}
+                <span className="sm:hidden">Email me</span>
+                <span className="hidden sm:inline">{profile.email}</span>
               </a>
               <a
                 href={profile.linkedin}

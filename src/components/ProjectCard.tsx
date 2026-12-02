@@ -6,12 +6,15 @@ export function ProjectCard({ project }: { project: Project }) {
   const kind = getProjectKind(project);
 
   return (
-    <Link href={`/work/${project.slug}`} className="card card-hover flex h-full flex-col p-6 md:p-7">
+    <Link
+      href={`/work/${project.slug}`}
+      className="card card-hover flex h-full min-w-0 flex-col p-5 sm:p-6 md:p-7"
+    >
       <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-faint)]">
         <span className="chip !border-[rgba(232,194,122,0.35)] !text-[var(--accent)]">
           {project.category}
         </span>
-        <span>{project.org}</span>
+        <span className="min-w-0">{project.org}</span>
         <span aria-hidden>·</span>
         <span>{project.period}</span>
         {kind === "personal" ? (
@@ -26,7 +29,7 @@ export function ProjectCard({ project }: { project: Project }) {
         ) : null}
       </div>
 
-      <h3 className="mt-3 font-serif text-2xl tracking-tight">{project.title}</h3>
+      <h3 className="mt-3 font-serif text-xl tracking-tight sm:text-2xl">{project.title}</h3>
       <p className="mt-2 text-[var(--text-muted)]">{project.tagline}</p>
       <p className="mt-2 text-xs text-[var(--text-faint)]">{project.role}</p>
 

@@ -164,8 +164,8 @@ export default function DevOpsPage() {
       </section>
 
       <section className="section border-t border-[var(--line)]">
-        <div className="container-page grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-          <div>
+        <div className="container-page grid min-w-0 gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+          <div className="min-w-0">
             <SectionHeading
               eyebrow="Contributions"
               title="What I actually did"
@@ -181,7 +181,7 @@ export default function DevOpsPage() {
             </ul>
           </div>
 
-          <div className="card p-6">
+          <div className="card min-w-0 p-5 sm:p-6">
             <p className="eyebrow">Next leverage</p>
             <h2 className="mt-3 font-serif text-2xl">Where I would push next</h2>
             <div className="mt-6 space-y-5">
@@ -198,7 +198,7 @@ export default function DevOpsPage() {
 
       <section className="section border-t border-[var(--line)]">
         <div className="container-page">
-          <div className="card overflow-hidden p-8 md:p-12">
+          <div className="card overflow-hidden p-6 sm:p-8 md:p-12">
             <p className="eyebrow">Hire the hybrid</p>
             <h2 className="section-title max-w-3xl">
               Developer who ships features. DevOps engineer who keeps them up.

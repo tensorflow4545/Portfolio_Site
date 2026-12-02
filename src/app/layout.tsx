@@ -42,9 +42,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} ${instrument.variable} antialiased`}>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} ${instrument.variable} min-w-0 overflow-x-clip antialiased`}
+      >
         <Header />
-        <main>{children}</main>
+        <main className="min-w-0 overflow-x-clip">{children}</main>
         <Footer />
       </body>
     </html>

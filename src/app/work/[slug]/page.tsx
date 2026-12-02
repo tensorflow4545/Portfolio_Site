@@ -68,8 +68,8 @@ export default async function ProjectPage({ params }: Props) {
           <p className="eyebrow mt-5">
             {project.org} · {project.period}
           </p>
-          <h1 className="display mt-3 text-[clamp(2.4rem,6vw,4rem)]">{project.title}</h1>
-          <p className="mt-4 text-xl text-[var(--text-muted)]">{project.tagline}</p>
+          <h1 className="display mt-3 text-[clamp(2rem,7vw,4rem)]">{project.title}</h1>
+          <p className="mt-4 text-lg text-[var(--text-muted)] sm:text-xl">{project.tagline}</p>
           <p className="mt-4 leading-relaxed text-[var(--text-muted)]">{project.summary}</p>
 
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -115,15 +115,15 @@ export default async function ProjectPage({ params }: Props) {
           ))}
         </div>
 
-        <div className="mt-14 grid gap-10 lg:grid-cols-[1.45fr_0.85fr]">
-          <div className="space-y-12 prose-portfolio">
+        <div className="mt-14 grid min-w-0 gap-10 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,0.85fr)]">
+          <div className="min-w-0 space-y-12 prose-portfolio">
             <section>
-              <h2 className="font-serif text-3xl text-[var(--text)]">Why this product exists</h2>
+              <h2 className="font-serif text-2xl text-[var(--text)] sm:text-3xl">Why this product exists</h2>
               <p className="mt-4">{project.problem}</p>
             </section>
 
             <section>
-              <h2 className="font-serif text-3xl text-[var(--text)]">Features I worked on</h2>
+              <h2 className="font-serif text-2xl text-[var(--text)] sm:text-3xl">Features I worked on</h2>
               <p className="mt-3 text-sm text-[var(--text-faint)]">
                 Concrete product surface — not a vague “contributed to the platform” line.
               </p>
@@ -140,7 +140,7 @@ export default async function ProjectPage({ params }: Props) {
             </section>
 
             <section>
-              <h2 className="font-serif text-3xl text-[var(--text)]">What I contributed</h2>
+              <h2 className="font-serif text-2xl text-[var(--text)] sm:text-3xl">What I contributed</h2>
               <ul className="mt-4 space-y-3">
                 {project.contribution.map((item) => (
                   <li key={item} className="flex gap-3">
@@ -154,7 +154,9 @@ export default async function ProjectPage({ params }: Props) {
             {project.devops ? (
               <section>
                 <div className="flex flex-wrap items-end justify-between gap-3">
-                  <h2 className="font-serif text-3xl text-[var(--text)]">CI/CD & DevOps for this product</h2>
+                  <h2 className="font-serif text-2xl text-[var(--text)] sm:text-3xl">
+                    CI/CD & DevOps for this product
+                  </h2>
                   <Link href="/devops" className="text-sm font-medium text-[var(--accent)]">
                     Full DevOps spine →
                   </Link>
@@ -174,7 +176,7 @@ export default async function ProjectPage({ params }: Props) {
             ) : null}
 
             <section>
-              <h2 className="font-serif text-3xl text-[var(--text)]">Impact a recruiter can quote</h2>
+              <h2 className="font-serif text-2xl text-[var(--text)] sm:text-3xl">Impact a recruiter can quote</h2>
               <ul className="mt-4 space-y-3">
                 {project.impact.map((item) => (
                   <li key={item} className="flex gap-3">
@@ -186,7 +188,7 @@ export default async function ProjectPage({ params }: Props) {
             </section>
 
             <section>
-              <h2 className="font-serif text-3xl text-[var(--text)]">Technical depth</h2>
+              <h2 className="font-serif text-2xl text-[var(--text)] sm:text-3xl">Technical depth</h2>
               <ul className="mt-4 space-y-3">
                 {project.technicalDepth.map((item) => (
                   <li key={item} className="flex gap-3">
@@ -198,8 +200,8 @@ export default async function ProjectPage({ params }: Props) {
             </section>
           </div>
 
-          <aside className="space-y-4">
-            <div className="card p-6">
+          <aside className="min-w-0 space-y-4">
+            <div className="card p-5 sm:p-6">
               <h3 className="font-serif text-xl">Technologies used</h3>
               <div className="mt-4 space-y-3">
                 {relatedTech.map((tech) =>
